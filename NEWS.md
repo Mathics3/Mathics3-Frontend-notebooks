@@ -1,3 +1,13 @@
+1.0.1
+-----
+
+July 11, 2026
+
+* Improve formatting.
+* Update documentation such as README.md
+* Add %pip magic
+* Track changes in Mathics3
+
 1.0.0
 -----
 

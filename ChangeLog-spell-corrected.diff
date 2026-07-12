@@ -1,0 +1,16 @@
+--- ChangeLog	2026-07-11 20:27:33.999950514 -0400
++++ ChangeLog-spell-corrected	2026-07-11 20:26:51.599850888 -0400
+@@ -44,7 +44,7 @@
+ 2026-05-28  rocky <rb@dustyfeet.com>
+ 
+ 	* README.md, mathics3_kernel/frontend/jupyter.py: Add %pip command,
+-	updae README for running Jupyter
++	update README for running Jupyter
+ 
+ 2026-05-27  rocky <rb@dustyfeet.com>
+ 
+@@ -164,4 +164,3 @@
+ 2025-01-26  David A Roberts <d@vidr.cc>
+ 
+ 	* Initial commit
+-

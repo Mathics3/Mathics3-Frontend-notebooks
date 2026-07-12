@@ -5,7 +5,7 @@ import base64
 import io
 from abc import ABC, abstractmethod
 # import logging
-from typing import Callable, Dict, Final
+from typing import Callable, Final
 
 from mathics.core.expression import BoxError, Expression
 from mathics.core.symbols import Symbol
@@ -36,7 +36,7 @@ except:
 # text is the usual text-kind of output.
 # LaTeX is handled by MathJaX display mode $$ $$
 # MathML could be tagged differently too.
-FORM_TO_HTML_TAG_FORMAT: Final[Dict[str, str]] = {
+FORM_TO_HTML_TAG_FORMAT: Final[dict[str, str]] = {
     "System`FullForm": "text",
     "System`InputForm": "text",
     "System`MathMLForm": "mathml",

@@ -49,9 +49,13 @@ Downloads = "https://github.com/Mathics3/Mathics3-notebook-frontends/releases"
 
 [project.optional-dependencies]
 dev = [
-    "check-jsonschema",
-    "pytest",
-    "pre-commit",
+    "check-jsonschema", # Github workflows checking
+    "mypy", # type checking
+    "pytest", # testings
+    "pre-commit", # Checking at commit time
+    "ruff",  # Linting/formatting
+    "twine", # For publishing
+
 ]
 
 [[tool.mypy.overrides]]

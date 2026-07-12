@@ -13,28 +13,31 @@ from IPython.display import HTML, Code, Javascript, Math, display
 from mathics.core.load_builtin import import_and_load_builtins
 from mathics.session import MathicsSession
 
+from mathics3_kernel.frontend.format import Formatter
 from mathics3_kernel.frontend.markdown_mathics3 import MarkdownMathics3Magic
-
-from .format import Formatter
 
 import_and_load_builtins()
 
+def _extract_magic_content(content: str, magic_name: str) -> str:
+    """Extract content after a magic tag."""
+    return content[len(magic_name):].lstrip()
 
 class JupyterFormatter(Formatter):
-    def text(self, result):
+    """Converts Mathics3 evaluation results to IPython display objects."""
+    def text(self, result) -> Code:
         return Code(result, language="mathematica")
 
-    def math(self, result):
+    def math(self, result) -> Math:
         return Math(result)
 
-    def graphics3d(self, result):
+    def graphics3d(self, result) -> Javascript:
         # return JSON(json.loads(result))
         return Javascript(f"drawGraphics3d(element, {result})")
 
     def svg(self, result):
         return self.html(result)
 
-    def html(self, result):
+    def html(self, result) -> HTML:
         result = result.replace("<math", "<div")
         result = result.replace("<mglyph", '<img style="display: inline-block" ')
         result = result.replace("<mrow>", "")
@@ -70,7 +73,7 @@ class Mathics3Magic(Magics):
         if stripped_cell.startswith("%html"):
             # Handle %html blocks ---
             # Strip the magic tag off the string to isolate the raw HTML payload
-            html_content = stripped_cell[len("%html") :].lstrip()
+            html_content = _extract_magic_content(stripped_cell, "%html")
             # If it's used as a line magic instead of cell magic, fall back to line string
             if not html_content and line:
                 html_content = line
@@ -135,7 +138,7 @@ class PipMagic(Magics):
         try:
             subprocess.check_call([sys.executable, "-m", "pip"] + pip_command.split())
         except subprocess.CalledProcessError as e:
-            print(f"Error running pip command: {e}")
+            raise RuntimeError(f"Pip failed: {e.returncode}") from e
 
 
 @magics_class
