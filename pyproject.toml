@@ -45,7 +45,7 @@ classifiers = [
 readme = "README.md"
 
 [project.urls]
-Homepage = "https://mathics.org/"
+Homepage = "https://mathics3.org/"
 Changelog = "https://github.com/Mathics3/Mathics3-Frontend-notebooks/blob/master/NEWS.md"
 Downloads = "https://github.com/Mathics3/Mathics3-Frontends-notebooks/releases"
 Repository = "https://github.com/Mathics3/Mathics3-Frontend-notebooks"
