@@ -2,7 +2,6 @@
 requires = [
     "setuptools>=80", # CVE-2024-38335 and later CVE's recommend this
     "wheel",
-    "packaging",
 ]
 build-backend = "setuptools.build_meta"
 
