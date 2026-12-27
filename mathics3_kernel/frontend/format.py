@@ -1,27 +1,27 @@
 """
 Mathics3 Formatter module
 """
+
 import base64
 import io
-from abc import ABC, abstractmethod
 # import logging
-from typing import Callable, Final
+from abc import ABC, abstractmethod
+from collections.abc import Callable
+from typing import Final
 
+from mathics.core.atoms import String
 from mathics.core.expression import BoxError, Expression
 from mathics.core.symbols import Symbol
 from mathics.core.systemsymbols import (SymbolAborted, SymbolCompiledFunction,
-                                        SymbolFailed, SymbolFullForm,
-                                        SymbolGraphics, SymbolGraphics3D,
-                                        SymbolImage, SymbolInputForm,
-                                        SymbolMathMLForm, SymbolOutputForm,
-                                        SymbolStandardForm, SymbolTeXForm)
+                                        SymbolExportString, SymbolFailed,
+                                        SymbolFullForm, SymbolGraphics,
+                                        SymbolGraphics3D, SymbolImage,
+                                        SymbolInputForm, SymbolMathMLForm,
+                                        SymbolOutputForm, SymbolStandardForm,
+                                        SymbolString, SymbolTeXForm)
 from mathics.session import get_settings_value
 
-# Remove try/except after Mathics 1.0.2 is released
-try:
-    from mathics.core.systemsymbols import SymbolString
-except:
-    from mathics.core.atoms import SymbolString
+StringSVG: Final[String] = String("SVG")
 
 # # Set up logging to file
 # logger = logging.getLogger(__name__)
@@ -45,6 +45,7 @@ FORM_TO_HTML_TAG_FORMAT: Final[dict[str, str]] = {
     "System`String": "text",
 }
 
+
 # The Formatter class is an abstract base class designed to be inherited by a frontend-specific wrapper
 # like a JupyterFormatter class).
 # The frontend-specific subclass is the one that actually implements methods, self.html, self.math, etc.
@@ -52,17 +53,14 @@ class Formatter(ABC):
     @abstractmethod
     def graphics3d(self, source: str):
         """Must return the frontend-specific representation for 3D JSON assets."""
-        pass
 
     @abstractmethod
     def html(self, source: str):
         """Must return the frontend-specific representation for HTML."""
-        pass
 
     @abstractmethod
     def math(self, source: str):
         """Must return the frontend-specific representation for LaTeX/Math."""
-        pass
 
     # @abstractmethod
     # def svg(self, source: str):
@@ -72,7 +70,6 @@ class Formatter(ABC):
     @abstractmethod
     def text(self, source: str):
         """Must return the frontend-specific representation for text."""
-        pass
 
     def format_png(self, base64_str):
         """
@@ -108,10 +105,10 @@ class Formatter(ABC):
             return boxes
 
         if isinstance(html_tag_format, dict):
-            return dict(
-                (k, self.format_output(evaluation, expr, f))
+            return {
+                k: self.format_output(evaluation, expr, f)
                 for k, f in html_tag_format.items()
-            )
+            }
 
         if expr is SymbolAborted:
             return "$Aborted"
@@ -201,9 +198,13 @@ class Formatter(ABC):
             result = form_expr.format(evaluation, SymbolStandardForm)
             return self.graphics3d(eval_boxes(result, result.to_json, evaluation))
         elif expr_head is SymbolGraphics:
-            form_expr = Expression(SymbolStandardForm, expr)
-            result = form_expr.format(evaluation, SymbolStandardForm)
-            return self.svg(eval_boxes(result, result.to_svg, evaluation))
+            svg_expr = Expression(SymbolExportString, expr, StringSVG)
+            svg_text = svg_expr.evaluate(evaluation).to_python(string_quotes=False)
+            if hasattr(self, "svg") and callable(self.svg):
+                return self.svg(svg_text)
+        elif expr_head is SymbolGraphics:
+            svg_expr = Expression(SymbolExportString, expr, StringSVG)
+            return svg_expr.evaluate(evaluation).to_python(string_quotes=False)
         else:
             result = Expression(SymbolStandardForm, expr).format(
                 evaluation, SymbolTeXForm
