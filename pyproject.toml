@@ -16,7 +16,7 @@ dependencies = [
     # chardet 6+ and above is not compatible with "requests" (et. al?)
     "requests>=2.32.3",
     "urllib3>=1.21.1,< 3",
-    "chardet>=3.0.2,< 6.0.0",
+    "chardet>=3.0.2,< 8.0.0",
     "charset-normalizer>=2.0.0,< 4.0.0",
 ]
 dynamic = ["version"]
@@ -24,7 +24,7 @@ license = "GPL-3.0-or-later"
 name = "mathics3_frontend_notebooks"
 requires-python = ">=3.12"
 maintainers = [
-    {name = "Mathics3 Group", email = "mathics-devel@googlegroups.com"},
+    {name = "Mathics3 Group", email = "maintainers@mathics3.org"},
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
